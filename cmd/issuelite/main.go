@@ -8,9 +8,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
-
-	"issuelite/service"
-	"issuelite/storage"
+	// "issuelite/service"
+	// "issuelite/storage"
 )
 
 const dataFile = "tasks.json"
@@ -18,12 +17,14 @@ const dataFile = "tasks.json"
 func main() {
 	if len(os.Args) < 2 {
 		printUsage()
-		return
+		os.Exit(1)
 	}
+
 	store := storage.NewJSONStore(dataFile)
+
 	tasks, err := store.Load()
 	if err != nil {
-		fmt.Println(os.Stderr, "load error:", err)
+		fmt.Fprintln(os.Stderr, "load error:", err)
 		os.Exit(1)
 	}
 
@@ -50,11 +51,10 @@ func main() {
 		}
 	case "search":
 		runSearch(tracker, os.Args[2:])
-
 	case "stats":
 		runStats(tracker)
 	case "version":
-		fmt.Println("IssueLite v0.1")
+		fmt.Println("IssueLite v1.0")
 	default:
 		printUsage()
 		os.Exit(1)
@@ -64,7 +64,7 @@ func main() {
 func runAdd(tracker *service.Tracker, store storage.Store, args []string) error {
 	fs := flag.NewFlagSet("add", flag.ContinueOnError)
 	title := fs.String("title", "", "task title")
-	desc := fs.String("description", "", "task description")
+	desc := fs.String("desc", "", "task description")
 	priority := fs.Int("priority", 3, "task priority 1-5")
 	tags := fs.String("tags", "", "comma-separated tags")
 
@@ -135,6 +135,24 @@ func runClose(tracker *service.Tracker, store storage.Store, args []string) erro
 	return store.Save(tracker.SnapShot())
 }
 
+func runDelete(tracker *service.Tracker, store storage.Store, args []string) error {
+	fs := flag.NewFlagSet("delete", flag.ContinueOnError)
+	id := fs.Int("id", 0, "task id")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	if *id <= 0 {
+		return fmt.Errorf("valid id is required")
+	}
+
+	if err := tracker.Delete(*id); err != nil {
+		return err
+	}
+
+	return store.Save(tracker.SnapShot())
+}
+
 func runSearch(tracker *service.Tracker, args []string) {
 	fs := flag.NewFlagSet("search", flag.ContinueOnError)
 	query := fs.String("q", "", "search query")
@@ -162,7 +180,7 @@ func runStats(tracker *service.Tracker) {
 	fmt.Printf("open: %d \nclosed: %d", stats[domain.StatusOpen], stats[domain.StatusClosed])
 }
 
-func parseTags(string) []string {
+func parseTags(s string) []string {
 	raw := strings.TrimSpace(s)
 	if raw == "" {
 		return nil
