@@ -6,6 +6,5 @@ import (
 
 type Store interface {
 	Load() ([]domain.Task, error)
-	Store([]domain.Task) error
+	Save([]domain.Task) error
 }
-
