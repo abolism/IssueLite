@@ -199,15 +199,15 @@ func parseTags(s string) []string {
 }
 
 func printTask(task domain.Task) {
-	fmt.Printf("ID: %d\n", task.ID)
-	fmt.Printf("Title: %d\n", task.Title)
-	fmt.Printf("Descriptions: %d\n", task.Description)
-	fmt.Printf("Status: %d\n", task.Status)
-	fmt.Printf("Priority: %d\n", task.Priority)
-	fmt.Printf("Tags: %d\n", task.Tags)
-	fmt.Printf("Created At: %d\n", task.CreatedAt)
+	fmt.Printf("ID: %v\n", task.ID)
+	fmt.Printf("Title: %v\n", task.Title)
+	fmt.Printf("Descriptions: %v\n", task.Description)
+	fmt.Printf("Status: %v\n", task.Status)
+	fmt.Printf("Priority: %v\n", task.Priority)
+	fmt.Printf("Tags: %v\n", task.Tags)
+	fmt.Printf("Created At: %v\n", task.CreatedAt)
 	if task.ClosedAt != nil {
-		fmt.Printf("Closed At: %d\n", task.ClosedAt)
+		fmt.Printf("Closed At: %v\n", task.ClosedAt)
 	} else {
 		fmt.Printf("Task is not closed.\n")
 	}
