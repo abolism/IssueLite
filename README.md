@@ -20,28 +20,6 @@ IssueLite was designed around the core topics from *The Go Programming Language*
 * Unit and table-driven tests
 * Race detection support with `go test -race`
 
-## What I Practiced
-
-This project was built to learn and practice the parts of Go that are especially useful for software engineering interviews and real-world development:
-
-* Go modules and packages
-* Structs and custom types
-* Slices and maps
-* Functions and multiple return values
-* Methods and pointer receivers
-* Error handling
-* Interfaces and dependency injection
-* JSON serialization
-* File I/O
-* Command-line applications
-* Table-driven testing
-* Goroutines
-* Channels
-* Worker pools
-* Context cancellation and timeouts
-* `sync.RWMutex`
-* Race detection
-
 ## Project Structure
 
 ```text
@@ -227,23 +205,6 @@ closed: 1
 
 Tasks are persisted in `tasks.json`, so they remain available after restarting the program.
 
-## Learning Goals
-
-The main goal of this project was to use **implementation as the learning mechanism**.
-
-Instead of attempting to read the entire Go book before writing code, the project progressively introduces Go concepts while building a working application:
-
-1. Project structure and the Go toolchain
-2. Structs and methods
-3. Maps and slices
-4. Functions and errors
-5. Interfaces and persistence
-6. CLI development
-7. Testing
-8. Goroutines and channels
-9. Mutexes and race detection
-10. Context-based cancellation
-
 ## Related Book
 
 The project was inspired by:
@@ -252,22 +213,6 @@ The project was inspired by:
 > Alan A. A. Donovan & Brian W. Kernighan
 
 The implementation focuses primarily on the practical, interview-relevant material from Chapters 1, 2, 4, 5, 6, 7, 8, 9, 10, and 11.
-
-Topics such as reflection, `unsafe`, and cgo were intentionally left out because they are outside the scope of this small interview-preparation project.
-
-## Why This Project Exists
-
-This repository is primarily a **learning and interview-preparation project**, not an attempt to build a full-featured production issue tracker.
-
-The purpose was to gain practical experience with Go by:
-
-* designing a small multi-package application
-* writing the code from scratch
-* learning Go's explicit error-handling style
-* understanding interfaces through a real use case
-* practicing idiomatic testing
-* implementing concurrency rather than only reading about it
-* using the race detector to reason about shared state
 
 ## License
 
